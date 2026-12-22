@@ -1,5 +1,7 @@
 # NetConfig OpenEnv
 
+[NetConfig research](https://www.avinashgosavi.com/netconfig/) by [Avinash Gosavi](https://www.avinashgosavi.com/about/) ([aag1091](https://huggingface.co/aag1091)) · [Read the recovery analysis](https://www.avinashgosavi.com/post/netconfig-recovery-verification/) · [Share your agent results](https://github.com/aag1091-alt/netconfig-openenv/issues/1)
+
 **Your shift starts at a ferry terminal.** The primary circuit is green, ticket readers are timing out and the backup link costs money. Which service should move? How long should you wait before moving it back?
 
 [Play the incident desk](https://huggingface.co/spaces/aag1091/netconfig-openenv) · [Share results](https://github.com/aag1091-alt/netconfig-openenv/issues/1) · [Original NetConfig study](https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn/edge-study)
