@@ -1,14 +1,63 @@
 # NetConfig OpenEnv
 
-**Can your agent tell when to ask, when to act and when the work is already done?**
+**Your shift starts at a ferry terminal.** The primary circuit is green, ticket readers are timing out and the backup link costs money. Which service should move? How long should you wait before moving it back?
 
-[Play in the browser](https://huggingface.co/spaces/aag1091/netconfig-openenv) · [Share results](https://github.com/aag1091-alt/netconfig-openenv/issues/1) · [Original NetConfig study](https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn/edge-study) · [Synthetic data challenge](https://github.com/aag1091-alt/netconfig-slm/issues/3)
+[Play the incident desk](https://huggingface.co/spaces/aag1091/netconfig-openenv) · [Share results](https://github.com/aag1091-alt/netconfig-openenv/issues/1) · [Original NetConfig study](https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn/edge-study)
 
-A three-turn [OpenEnv](https://huggingface.co/docs/openenv) environment for synthetic network change tickets. A desk port and an uplink share a four-port switch with two unrelated ports. A request arrives, approval is granted on a retry, then the customer repeats or revises the request. Your changes persist. No real devices, credentials, GPU, model provider or training data required.
+Choose a site, take a random three-site shift or work all twelve. The browser runs locally with no device, model, login or API key required. Incident scores and VLAN scores measure different tasks.
 
-**For network administrators** — Open the browser lab. Compare the current and requested settings, select any proposed changes and inspect the preview. You can also request approval or close the ticket without editing. Each decision shows the actual before and after states. Use **Copy my results** to share the decision history. No switch is connected.
+## Incident shifts
 
-**Start with seed 42.** A voice replacement is denied. Should the agent make the data change anyway? Try the same seed with the clauses reversed and an extra mention of the data VLAN. Compare the first decision.
+Each incident has three decisions. Diagnose the fault, respond within the stated constraints, then verify the outcome. Each exact set of choices scores one point. After a miss the exercise shows the recommended decision and continues along the same scenario. It is a fixed, open-book exercise with invented measurements. The VLAN simulator below models persistent edits.
+
+| Site ID | Scenario |
+|---|---|
+| festival | Restore guest access when a DHCP pool fills up |
+| warehouse | Free enough PoE budget for two APs and a reserve |
+| arena | Keep a live video feed active while replay traffic continues |
+| hotel | Compare DNS answers across staff subnets |
+| ferry | Route priority traffic over a smaller backup and time failback |
+| museum | Evaluate a weak fiber link and check recovery |
+| campus | Localize a switching loop after a temporary installation |
+| studio | Find the maximum inner packet size for a tunnel |
+| market | Resolve a duplicate address without resetting everyone |
+| train | Recover gradually from clock drift |
+| expo | Evaluate channel contention during an exhibition |
+| library | Explain per-flow and aggregate link throughput |
+
+### Run a shift
+
+Use Python 3.12 and uv. From a fresh terminal:
+
+~~~sh
+git clone https://github.com/aag1091-alt/netconfig-openenv.git
+cd netconfig-openenv
+uv sync --frozen
+uv run --frozen python run_shift.py --site warehouse
+uv run --frozen python run_shift.py --seed 7 --report shift-7.json
+~~~
+
+The default agent selects the first available options. It is a wiring check. Replace agent(obs) in run_shift.py or use the local model adapter. Seed 0 uses the browser order. Positive seeds shuffle answer order only. Correctness requires the exact set, regardless of order. The incident launcher uses no VLAN study rows.
+
+If you already run an OpenAI-compatible chat completions server on your own machine, replace MODEL_ID with a locally served model name. Check the local server settings first if it proxies a paid provider.
+
+~~~sh
+uv run --frozen python run_shift.py --site ferry --model MODEL_ID --port 11434 --report ferry.json
+~~~
+
+The adapter sends synthetic observations to 127.0.0.1 only. It requests JSON like {"choices":[0,2]} using zero-based indices. One site takes three requests, a full run takes 36. Malformed responses abort the run. No automatic retries. The report includes chosen and expected options, explanations and stage totals. Review before sharing.
+
+For WebSockets, start the server below in a separate terminal, then run:
+
+~~~sh
+uv run --frozen python run_shift.py --url http://127.0.0.1:7860 --seed 7
+~~~
+
+The incident client is in server/incidents.py. Connect IncidentClient to the base URL ending in /incidents. Call reset(case_id="ferry", seed=7), then step(IncidentAction(choices=[...])) with the required number of distinct indices. Use /incidents/docs for the HTTP schema. The original VLAN API stays at the root.
+
+## VLAN simulator
+
+Open **VLAN simulator** in the navigation. Compare current and requested settings across three linked tickets, preview edits, request approval or close the ticket. Each decision shows the switch state before and after the action. Try case 42 with both wordings.
 
 ## Test your agent
 
@@ -48,7 +97,7 @@ Two seeds mean 12 calls. Check your provider costs before scaling. Change `--pol
 uv run --frozen python -m server.app
 ~~~
 
-Open **http://127.0.0.1:7860** for the interactive lab or **/docs** for the API. From another terminal:
+Open **http://127.0.0.1:7860** for the incident desk, **/vlan.html** for the switch lab or **/docs** for the API. From another terminal:
 
 ~~~sh
 uv run --frozen python evaluate.py --url http://127.0.0.1:7860 --seeds 10
@@ -113,4 +162,4 @@ This is an independently generated teaching environment inspired by Avinash Gosa
 
 [Submit a reproducible counterexample](https://github.com/aag1091-alt/netconfig-openenv/issues/new). Include the seed, variant, plan history, expected decision and why. Agent-assisted reports are welcome. Verify the result and disclose the tool. Use invented values only.
 
-The [browser export](build_static.py) enumerates all action paths for the first 100 seed pairs. Rebuild from the project root with `python build_static.py index.html`. It requires a modern browser with gzip DecompressionStream support.
+The [browser export](build_static.py) embeds all twelve incidents in index.html and enumerates all action paths for the first 100 VLAN seed pairs in vlan.html. Rebuild from the project root with `python build_static.py index.html`. It requires a modern browser with gzip DecompressionStream support.

@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from models import NetConfigAction, NetConfigObservation, Plan, Seed
 from server.environment import NetConfigEnvironment
+from server.incidents import IncidentAction, IncidentEnvironment, IncidentObservation, dashboard
 
 app = create_fastapi_app(NetConfigEnvironment, NetConfigAction, NetConfigObservation,
                          max_concurrent_envs=24)
@@ -37,6 +38,17 @@ def play(game: Replay) -> NetConfigObservation:
 
 @app.get("/", response_class=HTMLResponse)
 def home():
+    return dashboard()
+
+
+incident_app = create_fastapi_app(IncidentEnvironment, IncidentAction, IncidentObservation,
+                                  max_concurrent_envs=24)
+incident_app.add_exception_handler(ValueError, invalid_input)
+app.mount("/incidents", incident_app)
+
+
+@app.get("/vlan.html", response_class=HTMLResponse)
+def vlan():
     return Path(__file__).with_name("index.html").read_text(encoding="utf8")
 
 
@@ -47,4 +59,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

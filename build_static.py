@@ -53,4 +53,7 @@ if __name__ == "__main__":
     page = page.replace("2147483647", "99").replace("Math.random()*100000", "Math.random()*100")
     decoder = """const archive=new Response(new Blob([Uint8Array.from(atob('DATA'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json();"""
     page = page.replace("<script>", "<script>\\n".replace("\\n", "\n") + decoder.replace("DATA", build()))
-    Path(sys.argv[1]).write_text(page, encoding="utf8")
+    from server.incidents import dashboard
+    output = Path(sys.argv[1])
+    output.with_name("vlan.html").write_text(page, encoding="utf8")
+    output.write_text(dashboard(), encoding="utf8")

@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetConfig | Incident desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d3d;background:#f3f5f8;font:15px/1.5 system-ui,-apple-system,sans-serif}main,.nav{width:min(1140px,94%);margin:auto}header{background:#102737;color:#fff}.nav,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nav{min-height:64px;padding:12px 0}.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.5px}.brand i{display:block;width:26px;height:16px;background:repeating-linear-gradient(90deg,#6becbf 0 4px,transparent 4px 7px)}nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}a{color:#006759;text-underline-offset:4px}nav a{color:#deebf3;font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+button,input,select{font:inherit}button,.btn,select{display:inline-block;border:1px solid #c9d6df;border-radius:9px;background:white;color:#173346;font-weight:650;cursor:pointer;text-decoration:none;padding:10px 15px}button:hover,.btn:hover{border-color:#0b766a;background:#edf9f5}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #368fef;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.prime{background:#096556;color:white;border-color:#096556}.prime:hover{background:#07473d}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.05em}h2{font-size:24px;line-height:1.2;letter-spacing:-.035em}h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}small,.eyebrow{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}.muted{color:#526978}.hero{position:relative;background:#12354a;color:white;overflow:hidden;border-radius:18px;margin:22px 0 26px}.hero .copy{position:relative;padding:30px 34px;max-width:65%;z-index:1}.hero p{margin:13px 0 21px;color:#d9e6ee;max-width:510px;font-size:16px}.hero .eyebrow{color:#7ce7c9;margin-bottom:12px}.hero svg{position:absolute;right:0;bottom:0;width:44%;height:100%}.hero button{background:#99f3cc;color:#103942;border:0}.hero button:hover{background:#cbffe9}
+.tools{justify-content:start;gap:9px}.hero .tools span{font-size:14px;color:#c8e1ee}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.card{display:flex;flex-direction:column;padding:0;border-radius:14px;overflow:hidden;text-align:left;font-weight:400;box-shadow:0 3px 4px #143a4a04;transition:box-shadow .15s,transform .15s}.card:hover{transform:translateY(-3px);background:white;box-shadow:0 7px 18px #143a4a14}.card .body{padding:15px 18px 17px;display:flex;flex-direction:column;flex:1;width:100%}.card p{margin:8px 0 16px;font-size:14px;color:#496272}.card .row{margin-top:auto}.art{display:flex;position:relative;align-items:center;overflow:hidden;background:var(--bg);color:var(--ink);min-height:94px;width:100%;padding:16px 18px}.art svg{position:absolute;width:125px;right:12px;bottom:6px;height:80px}.art b{display:block;font-size:17px;max-width:175px;line-height:1.15}.art small{display:block;margin-bottom:6px}.violet{--bg:#e6e3fc;--ink:#5037a4}.amber{--bg:#ffeac0;--ink:#884509}.teal{--bg:#c3eee3;--ink:#075e57}.rose{--bg:#fce0e6;--ink:#a23051}.blue{--bg:#d5eaff;--ink:#194f97}.pill{background:#edf3f6;font-size:12px;border-radius:7px;padding:4px 9px;font-weight:650}.good{color:#07664f}.link{color:#006955;font-weight:650;font-size:14px}.board{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;align-items:start;margin:16px 0}.panel{border:1px solid #d6dfe7;background:white;overflow:hidden;border-radius:15px}.pad{padding:23px}.pad p{margin-top:10px}.readings{margin:16px 0 0;border-top:1px solid #d7e2e8}.readings .row{padding:11px 0;border-bottom:1px solid #d7e2e8}.note{background:#edf5fc;padding:13px 16px;border-radius:9px;color:#224760;margin-top:14px}.note.win{background:#def6ed;color:#125c4d}.note.miss{background:#fff0d8;color:#784209}.option{display:flex;align-items:flex-start;padding:13px;gap:11px;margin:9px 0;border:1px solid #c9d8e2;border-radius:9px;cursor:pointer}.option:has(:checked){background:#edf9f6;border-color:#087460}.option:has(:disabled){cursor:default}.option input{flex:none;accent-color:#067762;width:18px;height:18px;margin:3px 0 0}.progress{display:flex;gap:6px;margin:12px 0 20px}.progress span{flex:1;border-top:4px solid #dfe7ed;padding-top:6px;font-size:13px;color:#627785}.progress .now{color:#005f50;border-color:#0ba384;font-weight:700}.progress .past{border-color:#99d8cc}.wide{width:100%;margin-top:14px}input[type=range]{width:100%;accent-color:#08644f}meter{display:block;width:100%;height:20px}output{font-weight:700;display:block;margin:8px 0}footer{margin:25px 0;padding:20px 0;border-top:1px solid #cbd7df;font-size:14px}.stat{font-size:32px;font-weight:750;letter-spacing:-.04em}.mt{margin-top:18px}#main:focus{outline:none}.back{margin:18px 0 0}.adjust{padding:16px;background:#eef3f7;border-radius:10px;margin:12px 0}.end{max-width:720px;margin:30px auto}.end h1{margin:16px 0}.end .row{padding:10px 0}.end textarea{width:100%;height:125px}
+@media(max-width:940px){.deck{grid-template-columns:1fr 1fr}.hero .copy{max-width:76%}.hero svg{width:35%}.art svg{width:100px}.art b{max-width:160px}}
+@media(max-width:710px){.board{grid-template-columns:1fr}.hero .copy{padding:22px;max-width:100%}.hero svg{display:none}nav{gap:13px}.deck{grid-template-columns:1fr}.pad{padding:16px}.nav{gap:8px}.art svg{width:115px}.card .body{padding:14px}.hero h1{font-size:35px}nav a{font-size:13px}.art{min-height:85px}.art b{max-width:55%}.hero .tools span{font-size:13px}.panel h2{font-size:22px}.back{font-size:14px}}
+</style>
+<header><div class="nav"><div class="brand"><i></i><b>NetConfig</b></div><nav><a href="#desk" id="home">Incident desk</a><a href="vlan.html">VLAN simulator</a><a href="https://github.com/aag1091-alt/netconfig-openenv#incident-shifts" target="_blank" rel="noopener">Test an agent ↗</a></nav></div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="nav"><span>Avinash Gosavi · Simulated incidents · No device access</span><a href="https://github.com/aag1091-alt/netconfig-openenv/issues/1" target="_blank" rel="noopener">Community results ↗</a></footer>
+<script>
+const cases=/*SCENARIOS*/[];
+const $=id=>document.getElementById(id), root=$('main');
+const icons=[
+'M10 68H115 M20 68V34L48 13L76 34V68M20 34H76M41 68V44H55V68M48 13V3L63 7L48 11M83 68V47H109V68M79 47L87 35H106L114 47ZM87 55H105',
+'M10 69V26L58 6L110 26V69ZM10 28H110M23 69V39H59V69M24 47H59M24 55H59M72 68V52H89V68M90 68V52H106V68M81 52V36H98V52',
+'M8 30L20 63Q60 78 105 63L116 30M8 30C8 10 116 10 116 30C116 50 8 50 8 30ZM21 31Q62 13 103 31M35 42L39 66M62 44V70M88 42L84 66M16 23V6H30V14H16M103 22V6H89V14H103',
+'M12 69H111M26 69V15H65V69M65 30H97V69M42 69V54H53V69M35 24H40M49 24H55M35 34H40M49 34H55M35 44H40M49 44H55M75 42H87M75 54H87M38 15V6H53V15',
+'M7 65Q20 55 34 65T61 65T88 65T115 65M25 60L12 41H112L96 60M28 40V25H94V40M42 25V13H79V25M61 13V4M37 32H43M54 32H60M71 32H77',
+'M12 26L61 6L110 26ZM20 34H102M18 62H104M11 69H111M26 34V62M36 34V62M56 34V62M66 34V62M86 34V62M96 34V62',
+'M9 68H112M14 68V34H47V68M76 68V34H108V68M47 68V22L61 7L76 22V68M55 68V53H68V68M55 32A6 6 0 1 0 67 32A6 6 0 1 0 55 32M24 45H34M24 56H34M87 45H97M87 56H97',
+'M12 12H109V57H12ZM61 57V68M42 68H81M26 47L43 29L56 40L75 20L96 47ZM24 22H29',
+'M14 65V32M99 65V32M9 66H111M9 32L18 11H97L109 32ZM9 32Q19 46 29 32Q39 46 49 32Q59 46 69 32Q79 46 89 32Q99 46 109 32M29 32L34 11M49 32L51 11M69 32L67 11M89 32L84 11M27 66V49H87V66',
+'M24 53V16Q24 6 38 6H84Q98 6 98 16V53ZM33 16H89V35H33ZM60 17V35M34 44H43M80 44H89M39 53L22 70M83 53L100 70M34 61H89M27 68H96',
+'M15 30Q60 -10 105 30M28 42Q60 13 92 42M41 54Q60 37 79 54M56 64A5 5 0 1 0 66 64A5 5 0 1 0 56 64',
+'M13 12Q38 5 60 19Q82 5 107 12V60Q81 54 60 68Q39 54 13 60ZM60 19V68M24 25L48 30M24 36L48 41M24 47L48 52M72 30L96 25M72 41L96 36M72 52L96 47'];
+function art(c){return '<div class="art '+c.color+'"><div><small>'+c.time+' · Site '+String(cases.indexOf(c)+1).padStart(2,'0')+'</small><b>'+c.site+'</b></div><svg viewBox="0 0 122 78" aria-hidden="true"><circle cx="65" cy="39" r="37" fill="currentColor" opacity=".09"/><path d="'+icons[cases.indexOf(c)]+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'}
+const skyline='<svg viewBox="0 0 445 265" aria-hidden="true"><defs><pattern id="windows" width="16" height="15" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="7" height="4" fill="#79bac9" opacity=".6"/></pattern></defs><circle fill="#164459" cx="244" cy="148" r="145"/><circle fill="#ffce80" cx="301" cy="85" r="42"/><path fill="#1d566d" d="M0 250V180H60V140H99V85H151V168H200V119H234V152H298V128H373V167H415V135H445V265H0Z"/><path id="blocks" fill="#092b40" d="M0 265V220H40V178H98V209H133V120H184V165H223V76H275V202H307V169H360V114H407V197H445V265Z"/><use href="#blocks" fill="url(#windows)" style="fill:url(#windows)"/><path fill="url(#windows)" d="M40 178H98V250H40ZM133 120H184V250H133ZM223 76H275V250H223ZM360 114H407V250H360Z"/><path d="M40 130L126 66L246 121L365 54L420 78" fill="none" stroke="#8df5d3" stroke-width="2" stroke-dasharray="6 5"/>'+[[40,130],[126,66],[246,121],[365,54],[420,78]].map(([x,y])=>'<circle fill="#8df5d3" cx="'+x+'" cy="'+y+'" r="6"/><circle stroke="#8df5d3" opacity=".4" fill="none" cx="'+x+'" cy="'+y+'" r="12"/>').join('')+'</svg>';
+let queue=[],step=0,records=[],tries={},filter='All',currentIndex=0;
+try{tries=JSON.parse(localStorage.getItem('nc-desk-v1')||'{}')||{}}catch{}
+const stages=['Diagnose','Respond','Verify'];
+function present(html){
+ root.innerHTML=html;root.focus({preventScroll:true});window.scrollTo(0,0)
+}
+function desk(){
+ present('<section class="hero">'+skyline+'<div class="copy"><div class="eyebrow">Network operations · 12 sites</div><h1>You’re on call.</h1><p>A ferry is boarding. A stadium is live. The scanners just stopped at the warehouse. Pick a ticket or take a mixed shift.</p><div class="tools"><button onclick="mixed()">Start a mixed shift →</button><span>3 incidents · 9 decisions</span></div></div></section>'+
+ '<div class="row"><h2>Incident desk</h2><div class="tools"><span class="muted">'+Object.keys(tries).length+' / 12 tried</span><select id="filter" aria-label="Filter incidents"><option>All</option><option>Unplayed</option><option>Needs practice</option><option>Perfect</option></select><button onclick="start(cases.map((_,i)=>i))">Full shift · 12</button></div></div><div class="deck" id="deck"></div>');
+ $('filter').value=filter;$('filter').onchange=()=>{filter=$('filter').value;cards()};cards()
+}
+function cards(){
+ $('deck').innerHTML=cases.map((c,i)=>{
+ const points=tries[c.id],played=Number.isInteger(points);
+ if(filter==='Unplayed'&&played||filter==='Needs practice'&&(!played||points===3)||filter==='Perfect'&&points!==3)return '';
+ return '<button class="card" onclick="start(['+i+'])">'+art(c)+'<div class="body"><h3>'+c.title+'</h3><p>'+c.story+'</p><div class="row"><span class="pill">'+c.skill+'</span><span class="link">'+(played?'Best '+points+'/3 · Replay':'Take ticket')+' →</span></div></div></button>'
+ }).join('')||'<p>No tickets in this filter. Select All to see every site.</p>'
+}
+function mixed(){
+ let a=cases.map((_,i)=>i);
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ start(a.slice(0,3))
+}
+function start(ids){queue=ids;records=[];step=0;currentIndex=0;show()}
+function show(){
+ const c=cases[queue[currentIndex]],r=c.rounds[step],need=r.answer.length;
+ const dial=step===1&&['arena','studio'].includes(c.id);
+ const readings=c.meters.map((v,i)=>i%2?'':'<div class="row"><span class="muted">'+v+'</span><b>'+c.meters[i+1]+'</b></div>').join('');
+ const notes=c.rounds.slice(1,step+1).map((e,i)=>'<div class="note"><small>Update 0'+(i+1)+'</small><p>'+e.evidence+'</p></div>').join('');
+ const question=dial?'<div class="adjust"><output id="value"></output><input aria-label="Select a limit" id="limit" type="range" min="0" max="3" step="1" value="0"><div class="row muted"><span>'+r.options[0]+'</span><span>'+r.options[3]+'</span></div><p id="calc"></p></div>':
+ r.options.map((opt,i)=>'<label class="option"><input type="'+(need===1?'radio':'checkbox')+'" name="vote" value="'+i+'"><span>'+opt+'</span></label>').join('')+
+ (c.id==='warehouse'&&step===1?'<div class="adjust"><small>Power after AP recovery</small><meter id="power" min="300" max="400" high="360" optimum="340"></meter><output id="calc"></output></div>':'');
+ present('<div class="row back"><button onclick="desk()">← Incident desk</button><b>Ticket '+(currentIndex+1)+' of '+queue.length+' · '+records.filter(x=>x.win).length+' points</b></div><div class="board"><article class="panel">'+art(c)+'<div class="pad"><h2>'+c.title+'</h2><p>'+c.story+'</p><div class="readings">'+readings+'</div>'+notes+'</div></article>'+
+ '<section class="panel pad"><small class="muted">Decision '+(step+1)+' of 3</small><div class="progress">'+stages.map((s,i)=>'<span class="'+(i===step?'now':i<step?'past':'')+'">'+s+'</span>').join('')+'</div><h2>'+r.prompt+'</h2><p class="muted">'+(dial?'Move the slider to set the limit.':need===2?'Select two items.':'Select one response.')+'</p><form id="actions">'+question+'<button class="wide prime" id="submit">Submit decision →</button></form><div id="response" aria-live="polite"></div></section></div>');
+ const choices=()=>dial?[Number($('limit').value)]:Array.from(document.querySelectorAll('input:checked'),e=>Number(e.value));
+ function update(){
+  const a=choices();
+  if(dial){
+   $('value').textContent=r.options[a[0]];
+   const n=parseInt(r.options[a[0]].replace(',',''));
+   $('calc').textContent=c.id==='arena'?'Remaining after live feed and sync: '+(64-n)+' Mb/s':'Encapsulated size: '+(n+80)+' bytes'
+  }else if($('power')){
+   const w=400-a.reduce((s,i)=>s+[25,15,8][i],0);$('power').value=w;
+   $('calc').textContent=w+' W used · '+(370-w)+' W spare'
+  }
+  $('submit').disabled=a.length!==need;
+  if(!dial)document.querySelectorAll('input[type=checkbox]').forEach(el=>el.disabled=!el.checked&&a.length===need)
+ }
+ $('actions').oninput=update;update();
+ $('actions').onsubmit=ev=>{
+  ev.preventDefault();if($('submit').disabled)return;
+  let a=choices(),win=a.join()===r.answer.join();records.push({site:c.id,stage:stages[step],win,choices:a});
+  $('submit').disabled=true;$('submit').hidden=true;
+  document.querySelectorAll('input').forEach(el=>el.disabled=true);
+  let correct=r.answer.map(i=>r.options[i]).join(' · ');
+  let complete=step===2;
+  if(complete){let score=records.slice(-3).filter(x=>x.win).length;tries[c.id]=Math.max(score,tries[c.id]||0);try{localStorage.setItem('nc-desk-v1',JSON.stringify(tries))}catch{}}
+  $('response').innerHTML='<div class="note '+(win?'win':'miss')+'"><h3>'+(win?'Correct · +1':'Review the runbook')+'</h3>'+(win?'':'<p><b>'+correct+'</b></p>')+'<p>'+r.why+'</p>'+(complete?'<p><b>Handover</b> · '+c.result+'</p>':!win?'<p>The team follows the correct response before the next step.</p>':'')+'</div><button id="next" class="prime wide">'+(complete?currentIndex+1===queue.length?'View shift report':'Take next ticket':'Continue to '+stages[step+1].toLowerCase())+' →</button>';
+  $('next').onclick=()=>{if(++step===3){step=0;currentIndex++}if(currentIndex===queue.length)report();else show()};
+  $('next').focus({preventScroll:true});$('response').scrollIntoView({block:'nearest'})
+ }
+}
+function report(){
+ const total=records.filter(x=>x.win).length,missed=queue.filter((v,i)=>records.slice(3*i,3*i+3).some(x=>!x.win));
+ const breakdown=stages.map(stage=>'<div class="row"><span>'+stage+'</span><b>'+records.filter(x=>x.stage===stage&&x.win).length+' / '+queue.length+'</b></div>').join('');
+ const lines=queue.map((v,i)=>cases[v].site+' · '+records.slice(3*i,3*i+3).map(x=>x.win?'✓ '+x.stage:'✗ '+x.stage).join('   '));
+ present('<section class="panel pad end"><small class="good">Shift report · Browser exercise</small><h1>'+total+' / '+records.length+' decisions correct</h1>'+breakdown+'<div class="note">'+lines.join('<br>')+'</div><p class="muted">Each stage scores one point. After a miss, the lab continues from the recommended action. Best scores stay in this browser when storage is available.</p><div class="tools mt">'+(missed.length?'<button id="retry" class="prime">Retry missed sites</button>':'<button class="prime" onclick="mixed()">Another shift</button>')+'<button id="copy">Copy results</button><button onclick="desk()">All sites</button></div><textarea id="summary" readonly hidden aria-label="Results"></textarea><p><a href="https://github.com/aag1091-alt/netconfig-openenv/issues/1" target="_blank" rel="noopener">Compare results on GitHub ↗</a></p></section>');
+ if($('retry'))$('retry').onclick=()=>start(missed);
+ $('copy').onclick=async()=>{const summary='NetConfig incident shift · browser · '+total+'/'+records.length+'\n'+lines.join('\n');try{await navigator.clipboard.writeText(summary);$('copy').textContent='Copied'}catch{$('summary').hidden=false;$('summary').value=summary;$('summary').select()}}
+}
+$('home').onclick=e=>{e.preventDefault();desk()};desk()
+</script></html>
