@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openenv-netconfig"
+version = "0.1.0"
+description = "A synthetic VLAN decision environment for OpenEnv"
+requires-python = ">=3.11"
+dependencies = ["openenv-core==0.3.0"]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools]
+packages = ["server"]
+py-modules = ["client", "models", "evaluate"]
+
+[tool.setuptools.package-data]
+server = ["index.html"]
