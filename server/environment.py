@@ -15,7 +15,7 @@ RULES = ("All VLANs exist. If an existing, different voice VLAN would be replace
          "Use 0 if already complete. Return one integer plan from 0 to 8.")
 
 
-class NetConfigEnvironment(Environment):
+class NetConfigEnvironment(Environment[NetConfigAction, NetConfigObservation, NetConfigState]):
     SUPPORTS_CONCURRENT_SESSIONS = True
 
     def __init__(self):
@@ -117,5 +117,3 @@ class NetConfigEnvironment(Environment):
             self.active = False
             self._state.finished = True
         return self.observe(feedback)
-
-

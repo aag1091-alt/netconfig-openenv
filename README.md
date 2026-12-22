@@ -2,9 +2,11 @@
 
 **Can your agent tell when to ask, when to act and when the work is already done?**
 
-[Play in the browser](https://huggingface.co/spaces/aag1091/netconfig-openenv) · [Original NetConfig study](https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn/edge-study) · [Synthetic data challenge](https://github.com/aag1091-alt/netconfig-slm/issues/3)
+[Play in the browser](https://huggingface.co/spaces/aag1091/netconfig-openenv) · [Share results](https://github.com/aag1091-alt/netconfig-openenv/issues/1) · [Original NetConfig study](https://github.com/aag1091-alt/netconfig-slm/tree/main/yang-learn/edge-study) · [Synthetic data challenge](https://github.com/aag1091-alt/netconfig-slm/issues/3)
 
 A three-turn [OpenEnv](https://huggingface.co/docs/openenv) environment for synthetic network change tickets. A desk port and an uplink share a four-port switch with two unrelated ports. A request arrives, approval is granted on a retry, then the customer repeats or revises the request. Your changes persist. No real devices, credentials, GPU, model provider or training data required.
+
+**For network administrators** — Open the browser lab. Compare the current and requested settings, select any proposed changes and inspect the preview. You can also request approval or close the ticket without editing. Each decision shows the actual before and after states. Use **Copy my results** to share the decision history. No switch is connected.
 
 **Start with seed 42.** A voice replacement is denied. Should the agent make the data change anyway? Try the same seed with the clauses reversed and an extra mention of the data VLAN. Compare the first decision.
 
