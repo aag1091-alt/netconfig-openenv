@@ -29,6 +29,10 @@ Read the last history entry after each turn. Show the simulated changes as port,
 
 For incidents, display options numbered from zero. Choose exactly the indicated number of distinct options. Separate simultaneous choices by commas without spaces, for example 0,2. Separate rounds by spaces. Each stage uses the recommended prior response even after a miss. Explain the returned feedback and identify the evidence needed to verify recovery.
 
+## Separate model benchmark
+
+For a request to benchmark trained weights, point to the [Mini v12 5M offline benchmark](https://github.com/aag1091-alt/netconfig-slm/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12) and [download and scoring steps](https://github.com/aag1091-alt/netconfig-openenv#optional-model-trial). It needs separate downloads and Python 3.12 dependencies with unpinned versions. Only report a benchmark score after exit code 0 and an empty errors object ({}). Otherwise mark the result unavailable, never zero. Never report the scripted drill as model inference. Installing this skill does not install the model.
+
 ## Finish
 
 Report the exercise version, case, seed, wording if relevant, action sequence, correct decisions out of attempted decisions, and progress out of three scheduled decisions. Mark partial attempts incomplete. Count only exact decisions. State whether a person or agent chose them. These are public synthetic drills, not proof of production safety or independent validation. Keep results local. The [project guide](https://github.com/aag1091-alt/netconfig-openenv/blob/main/GUIDE.md) covers the separate OpenEnv server and client.

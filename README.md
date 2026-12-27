@@ -25,6 +25,50 @@ python -I -S -B scripts/drill.py ferry --seed 42
 
 Append one decision at a time with `--actions`, retaining previous decisions. See [the skill instructions](skills/netconfig-openenv/SKILL.md) for the action format. The exercises use no model, API key, server or device access. An agent you choose to use may have its own costs. The Skills CLI records aggregate installs by default. [CLI privacy options](https://skills.sh/docs/faq).
 
+## Optional model trial
+
+The drills above replay synthetic decisions with rules. To generate new model drafts, use the separate [Mini v12 5M benchmark](https://github.com/aag1091-alt/netconfig-slm/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12). It combines learned decisions with deterministic processing. It does not operate a switch.
+
+**Before disconnecting** prepare Python 3.12 with torch, tokenizers and safetensors. The scoring environment's Python patch, package versions and transitive dependencies are unpinned. Get score.py, suite.py and run.py from [Mini Tasks v2](https://github.com/aag1091-alt/netconfig-slm/tree/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/v2). Use the [v12 manifest](https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/release.json) to download mini-runner-v12.zip and mini-5M-v12.zip and verify both SHA-256 values. Extract both into one empty runner directory beside the three scripts. Check for runner/engine.py, runner/vocab.json, runner/mini-index.json and runner/12-5M/model.json.
+
+**Offline** start in the scripts directory with unused output filenames. Run each command only if the preceding one succeeded.
+
+```sh
+python -B score.py export requests.jsonl
+python -B run.py runner 5M requests.jsonl answers.jsonl
+python -B score.py score answers.jsonl
+```
+
+**Accept a score only if the scorer exits with code 0 and its JSON contains an empty `errors` object (`{}`).** A perfect-looking total can accompany exit 2. Missing, malformed or failed output means **unavailable**. Record zero only when a valid run actually scores zero.
+
+**Windows PowerShell** users can replace the third command above with this block. Run it as a single block after the first two commands succeed. The scorer prints a digest line before its JSON.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $lines = @(python -B score.py score answers.jsonl)
+    $code = $LASTEXITCODE
+    if ($code -ne 0) { throw "Unavailable (scorer exit $code)" }
+    if ($lines.Count -lt 2 -or $lines[0] -notmatch '^Requests SHA-256 [0-9a-f]{64}$') {
+        throw 'Unavailable (missing scorer output)'
+    }
+    $json = ($lines | Select-Object -Skip 1) -join "`n"
+    try { $r = ConvertFrom-Json -InputObject $json }
+    catch { throw 'Unavailable (invalid JSON)' }
+    if ($r.errors -isnot [pscustomobject] -or @($r.errors.PSObject.Properties).Count -ne 0) {
+        throw 'Unavailable (missing or nonempty errors object)'
+    }
+    if ($r.requests -ne 512 -or $r.pairs -ne 256 -or
+        $r.correct -notin (0..512) -or $r.both -notin (0..256)) {
+        throw 'Unavailable (missing or invalid totals)'
+    }
+    $lines[0]
+    $r | Select-Object correct, requests, both, pairs
+}
+```
+
+Only the middle command runs inference. Record the request digest. After both checks pass, compare correct/requests and both/pairs with the [published 12-5M row](https://github.com/aag1091-alt/netconfig-slm/blob/d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af/mini-tasks/skills-v12/mini-skills-v12.csv) of 508/512 exact drafts and 252/256 complete pairs. Those are reference scores, not evidence of a new run.
+
 ## Incident shifts
 
 A ferry terminal has a working link but its ticket readers keep timing out. Diagnose the fault, choose a response and verify recovery. Try one of twelve sites or take a mixed shift. Each correct decision earns one point. After a miss the exercise continues from the recommended answer.
