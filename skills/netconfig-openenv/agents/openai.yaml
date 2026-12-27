@@ -1,0 +1,4 @@
+interface:
+  display_name: "NetConfig OpenEnv"
+  short_description: "Practice VLAN approvals and incident recovery"
+  default_prompt: "Use $netconfig-openenv to coach me through a fictional switch change, one ticket at a time."

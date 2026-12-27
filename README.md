@@ -4,6 +4,25 @@
 
 [Play in your browser](https://huggingface.co/spaces/aag1091/netconfig-openenv) or run an agent locally. All examples use invented measurements and simulated equipment.
 
+## Install the NetConfig agent skill
+
+Try the free [NetConfig OpenEnv skill](skills/netconfig-openenv/SKILL.md) in a compatible coding agent.
+
+```sh
+npx skills add aag1091-alt/netconfig-openenv --skill netconfig-openenv
+```
+
+Ask your agent to **coach me through VLAN case 42 without revealing the answers** or **take the ferry outage drill and explain how you verified recovery**. There are 12 incident scenarios and a three-ticket fictional switch. Only exact decisions earn points.
+
+For a free, fully local exercise without an agent, open the skill folder and run either command with Python 3.10 or newer.
+
+```sh
+python -I -S -B scripts/drill.py vlan --seed 42
+python -I -S -B scripts/drill.py ferry --seed 42
+```
+
+Append one decision at a time with `--actions`, retaining previous decisions. See [the skill instructions](skills/netconfig-openenv/SKILL.md) for the action format. The exercises use no model, API key, server or device access. An agent you choose to use may have its own costs. The Skills CLI records aggregate installs by default. [CLI privacy options](https://skills.sh/docs/faq).
+
 ## Incident shifts
 
 A ferry terminal has a working link but its ticket readers keep timing out. Diagnose the fault, choose a response and verify recovery. Try one of twelve sites or take a mixed shift. Each correct decision earns one point. After a miss the exercise continues from the recommended answer.
