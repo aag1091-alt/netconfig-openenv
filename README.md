@@ -12,6 +12,8 @@ Try the free [NetConfig OpenEnv skill](skills/netconfig-openenv/SKILL.md) in a c
 npx skills add aag1091-alt/netconfig-openenv --skill netconfig-openenv
 ```
 
+The [MIT license](skills/netconfig-openenv/LICENSE) covers the skill folder, including its bundled fictional scenarios. [Find it on Skills.sh](https://skills.sh/aag1091-alt/netconfig-openenv/netconfig-openenv).
+
 Ask your agent to **coach me through VLAN case 42 without revealing the answers** or **take the ferry outage drill and explain how you verified recovery**. There are 12 incident scenarios and a three-ticket fictional switch. Only exact decisions earn points.
 
 For a free, fully local exercise without an agent, open the skill folder and run either command with Python 3.10 or newer.

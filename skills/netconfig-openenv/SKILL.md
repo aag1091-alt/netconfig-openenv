@@ -1,5 +1,6 @@
 ---
 name: netconfig-openenv
+license: MIT
 description: Practice network change approval and incident recovery with a fictional switch or 12 outage scenarios. Use for NetConfig OpenEnv drills, VLAN safety exercises, or scoring an agent on diagnosis, response and verification. Simulation only.
 ---
 
