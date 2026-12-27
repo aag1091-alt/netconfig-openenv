@@ -1,0 +1,69 @@
+--- a/server/index.html
++++ b/server/index.html
+@@ -16,7 +16,7 @@
+ <div class="controls"><button id="reset">Restart case</button><button id="random">New case</button></div></nav>
+ <p id="error" role="alert"></p>
+-<div id="outcome" role="status" hidden></div>
++<div id="outcome" tabindex="-1" role="group" aria-labelledby="verdict" aria-describedby="reason score stateSummary" hidden></div>
+ <div class="grid"><article>
+-<div class="line"><small id="label">Change ticket</small><b id="score"></b></div>
++<div class="line"><small id="label" tabindex="-1" role="heading" aria-level="2" aria-describedby="request policy">Change ticket</small><b id="score"></b></div>
+ <p id="request"></p>
+ <div class="path" aria-label="Desk connects to an access switch, then to an uplink">
+@@ -25,5 +25,5 @@
+ <div><svg viewBox="0 0 40 30"><ellipse cx="20" cy="8" rx="17" ry="6"/><path d="M3 8v13c0 8 34 8 34 0V8M10 19h8m-3-3 3 3-3 3m15-3h-8m3-3-3 3 3 3"/></svg><b>Uplink trunk</b><span id="up"></span></div></div>
+ <h2 id="compare">Current vs. requested</h2>
+-<table><thead><tr><th>Setting</th><th id="col1">Current</th><th id="col2">Requested</th></tr></thead><tbody id="diff"></tbody></table>
++<span id="stateSummary" hidden></span><table><thead><tr><th>Setting</th><th id="col1">Current</th><th id="col2">Requested</th></tr></thead><tbody id="diff"></tbody></table>
+ <div id="policy"></div>
+ <details><summary>All switch ports</summary><div id="ports"></div></details>
+@@ -46,4 +46,10 @@
+ const $=id=>document.getElementById(id);
+ let game={seed:42,variant:0,plans:[]},busy=false,current,log=[],edits=[];
++function resultSummary(state){
++ const n=game.plans.length;
++ const accuracy=n?state.score+'/'+n+' correct':'no attempts';
++ const status=n===3&&state.done?'complete':n?'incomplete':'not started';
++ return 'VLAN simulator v1.1.0 · Attempted accuracy '+accuracy+' · Progress '+n+'/3 decisions · '+status;
++}
+ function describe(plan){return plan===8?'Request approval':plan===0?'Close without changes':edits.filter(e=>plan&e.bit).map(e=>e.name).join(' + ')}
+ function row(id,cells){let tr=$(id).insertRow();for(let s of cells)tr.insertCell().textContent=s??'None'}
+@@ -64,5 +70,5 @@
+  $('label').textContent=['New request','Approval received · Recheck the request','Follow-up · Check for changes'][o.ticket-1];
+  $('request').textContent=o.request;$('desk').textContent=o.desk;$('up').textContent=o.uplink;
+- $('score').textContent=(after||o).score+' / 3 correct';
++ $('score').textContent=resultSummary(after||o);
+  $('compare').textContent=after?'What changed on SW-01':'Current vs. requested';
+  $('col1').textContent=after?'Before':'Current';$('col2').textContent=after?'After':'Requested';
+@@ -82,7 +88,11 @@
+  preview();
+  if(after){
++ $('stateSummary').textContent=Array.from($('diff').rows, r=>{
++   const [name,oldValue,newValue]=Array.from(r.cells,c=>c.textContent);
++   return name+(oldValue===newValue?' unchanged at '+oldValue:' before '+oldValue+', after '+newValue)+'.';
++ }).join(' ');
+  const f=after.feedback;
+  const why=f.blocked?'Policy blocked every edit. Request approval before changing either port.':f.reward?(f.plan===8?'No changes applied. The request is waiting for approval.':f.plan===0?'The requested settings were already in place.':'The selected changes match the request.'):f.expected===8?'The request is still unresolved. Ask for approval.':f.expected===0?'The switch already matched the request. Close the ticket.':'Expected action: '+describe(f.expected)+'. '+(f.state_correct?'The final state matches, but the plan included extra work.':'The requested settings are incomplete.');
+- $('outcome').className=f.reward?'ok':'';$('outcome').innerHTML='<b>'+(f.reward?'Correct decision':f.blocked?'Change blocked':'Review your decision')+'</b><p>'+why+'</p>';
++ $('outcome').className=f.reward?'ok':'';$('outcome').innerHTML='<b id="verdict">'+(f.reward?'Correct decision':f.blocked?'Change blocked':'Review your decision')+'</b><p id="reason">'+why+'</p>';
+  log.push('Ticket '+o.ticket+' — '+describe(f.plan)+' · '+(f.reward?'Correct':'Expected '+describe(f.expected)));
+  $('history').replaceChildren();for(let entry of log){let li=document.createElement('li');li.textContent=entry;$('history').append(li)}
+@@ -97,8 +107,8 @@
+ $('random').onclick=()=>run({seed:Math.floor(Math.random()*100000),variant:0,plans:[]});
+ $('alt').onclick=()=>restart(1-game.variant);
+-$('next').onclick=()=>{if(current.done)$('random').click();else{render(current);window.scrollTo(0,0)}};
++$('next').onclick=()=>{if(current.done)$('random').click();else{render(current);$('label').focus()}};
+ function decide(plan){run({...game,plans:[...game.plans,plan]})}
+ $('apply').onclick=()=>decide(selected());$('ask').onclick=()=>decide(8);$('finish').onclick=()=>decide(0);
+-$('copy').onclick=async()=>{let text='NetConfig browser run · seed '+game.seed+', variant '+game.variant+', plans '+JSON.stringify(game.plans)+'\n'+log.join('\n')+'\nScore '+current.score+'/'+game.plans.length;try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied'}catch{window.prompt('Copy your results',text)}};
++$('copy').onclick=async()=>{let text='NetConfig browser run · seed '+game.seed+', variant '+game.variant+', plans '+JSON.stringify(game.plans)+'\n'+log.join('\n')+'\n'+resultSummary(current);try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied'}catch{window.prompt('Copy your results',text)}};
+ async function run(next){
+  if(busy)return;busy=true;$('error').textContent='';
+@@ -108,5 +118,6 @@
+  let o=await r.json();game=next;$('seed').value=game.seed;
+  if(!next.plans.length){log=[];render(o)}else render(current,o);
+- current=o;window.scrollTo(0,0);
++ if(current) $(next.plans.length?'outcome':'label').focus();
++ current=o;
+  }catch(e){$('error').textContent=e.message+'. Restart to retry.'}finally{busy=false}
+ }run(game)
