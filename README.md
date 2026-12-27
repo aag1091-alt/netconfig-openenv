@@ -10,7 +10,20 @@ A ferry terminal has a working link but its ticket readers keep timing out. Diag
 
 ## VLAN simulator
 
-Try case 42 in the browser. Three tickets share one switch. Your choices change the next ticket's starting state. If replacing a voice VLAN needs permission, ask first and leave the switch unchanged. Incident and VLAN scores are separate.
+[Try a switch change in your browser](https://aag1091-netconfig-openenv.static.hf.space/vlan.html). Start with **Case 42 · Wording A** in a fresh tab. This guided replay uses fictional data and runs no model. No account or equipment is needed.
+
+1. **Test the block.** On ticket 1, select **Set data VLAN**, **Set voice VLAN** and **Add voice to trunk**. Choose **Simulate selected changes**. Expect **Change blocked** and **0 / 3**. The score is intentional because approval is missing. Data stays 230, voice stays 144 and the trunk keeps 106 and 756.
+2. **Get approval.** Choose **Restart case**, then **Request approval**. Expect **1 / 3** and no changes. Choose **Next ticket** and confirm approval was received.
+3. **Test the change.** On ticket 2, select the same three edits and simulate again. Expect **2 / 3**. Check that data changed to 283, voice to 252 and the trunk now contains 106, 252 and 756. Stop here. This is a guided check, not a full score or independent agent result.
+
+**Optional feedback.** Nothing needs to be sent. To report a problem, copy only this template into the [public community thread](https://github.com/aag1091-alt/netconfig-openenv/issues/1) and keep one choice per line. Posting requires a GitHub account. Omit names, device identifiers, configurations, screenshots and logs.
+
+~~~text
+Guided browser replay · Case 42 A
+Before approval — unchanged / changed / unclear / skipped
+After approval — expected result / different result / unclear / skipped
+Blocker — none / opening / controls / approval / readback
+~~~
 
 ## Run locally
 
